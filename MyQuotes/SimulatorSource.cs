@@ -13,7 +13,7 @@ public class SimulatorSource
         _sink = sink;
     }
 
-    public void Run()
+    public  async Task RunAsync()
     {
         long sent = 0;
         var sw = Stopwatch.StartNew();
@@ -23,10 +23,10 @@ public class SimulatorSource
             long due = (long)(sw.Elapsed.TotalSeconds * _rate);
             while (sent < due && sw.Elapsed.TotalSeconds < _seconds)
             {
-                _sink.Publish(new Quote(sent, 10000, 5));
+                await _sink.PublishAsync(new Quote(sent, 10000, 5,Stopwatch.GetTimestamp()));
                 sent++;
             }
-            Thread.Sleep(1);
+            await Task.Delay(1);
         }
         sw.Stop();
         //double rate = _sink.Count / sw.Elapsed.TotalSeconds;

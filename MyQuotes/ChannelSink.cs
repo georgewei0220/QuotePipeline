@@ -14,12 +14,9 @@ public class ChannelSink : IQuoteSink
     }
     public long Written { get; private set; }
     public ChannelReader<Quote> Reader => _channel.Reader;
-    public void Publish(Quote q)
+    public async ValueTask PublishAsync(Quote q)
     {
-        while(!_channel.Writer.TryWrite(q))
-        {
-            Thread.Yield();
-        }
+        await _channel.Writer.WriteAsync(q);
         Written++;
     }
 
