@@ -3,7 +3,11 @@
 Console.WriteLine("行情模擬器啟動");
 //ThreadPoolExperiment.Run(true);
 //ThreadPoolExperiment.Run(false);
+//await TcpExperiment.RunAsync();
 
+
+
+/*
 var sink = new ChannelSink(10_000);
 long consumed = 0;
 long lastSeq = -1;
@@ -57,3 +61,4 @@ await simulator.RunAsync();
 cts.Cancel();
 await consumer;   // 等消費者確定停下來，再印最後統計
 Console.WriteLine($"寫入 {sink.Written},已消費 {consumed},最後序號 {lastSeq}");
+*/
