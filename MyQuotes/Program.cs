@@ -3,7 +3,7 @@
 Console.WriteLine("行情模擬器啟動");
 //ThreadPoolExperiment.Run(true);
 //ThreadPoolExperiment.Run(false);
-//await TcpExperiment.RunAsync();
+await TcpExperiment.RunAsync();
 
 
 

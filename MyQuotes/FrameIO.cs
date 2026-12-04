@@ -4,7 +4,7 @@ public static class FrameIO
     // 讀滿 count 個位元組。成功回傳 true;
     // 在還沒讀到任何位元組時對方就關閉,回傳 false;訊息中途關閉則丟例外。
 
-    public static async Task<bool> ReadFullAsync(Stream s, byte[] buf,  int count)
+    public static async Task<bool> ReadExactAsync(Stream s, byte[] buf,  int count)
     {
         int got = 0;
         while(got < count)
@@ -29,7 +29,7 @@ public static class FrameIO
     public static async Task WriteFullAsync(Stream s, byte[] payload)
     {
        var header = new byte[4];
-       BinaryPrimitives.WriteInt32BigEndian(header, payload.Length);
+       BinaryPrimitives.WriteInt32LittleEndian(header, payload.Length);
        await s.WriteAsync(header);
        await s.WriteAsync(payload);
     }
@@ -37,11 +37,11 @@ public static class FrameIO
     public static async Task<byte[]?> ReadFrameAsync(Stream s)
     {
         var header = new byte[4];
-        if (!await ReadFullAsync(s, header, 4))
+        if (!await ReadExactAsync(s, header, 4))
             return null;
         int len = BinaryPrimitives.ReadInt32LittleEndian(header);
         var payload = new byte[len];
-        if (!await ReadFullAsync(s, payload, len))
+        if (!await ReadExactAsync(s, payload, len))
             throw new EndOfStreamException("對方在訊息中途關閉連線");
         return payload;
     }
