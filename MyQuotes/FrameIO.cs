@@ -10,6 +10,7 @@ public static class FrameIO
         while(got < count)
         {
             int n= await s.ReadAsync(buf,got, count - got);
+            //Console.WriteLine($"  [讀] 這次收到 {n} 位元組:{BitConverter.ToString(buf, got, n)}");
             // ① 如果 n == 0,代表對方關閉了連線:
             //    還沒收到任何位元組(got == 0)就 return false;
             //    已經收到一部分才斷線,就 throw new EndOfStreamException("對方在訊息中途關閉連線");
