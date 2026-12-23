@@ -5,7 +5,7 @@ public class ThreadPoolExperiment
     
     public static void Run(bool useBlocking)
     {
-        Console.WriteLine($"SetMinThreads 結果:{ThreadPool.SetMinThreads(200, 200)}");
+        Console.WriteLine($"SetMinThreads 結果:{ThreadPool.SetMinThreads(4, 4)}");
         ThreadPool.GetMinThreads(out int minWorker, out int minIo);
         Console.WriteLine($"最小工人數:{minWorker}");    
 
